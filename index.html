@@ -12,10 +12,23 @@
         name="description" />
     <meta content="PADJIP P." name="author" />
     <meta content="#080808" name="theme-color" />
+    <link rel="canonical" href="https://padjipp237.github.io/PP-Portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="P.P. Portfolio" />
+    <meta property="og:title" content="PADJIP P. | Data · Systems · Intelligence" />
+    <meta property="og:description"
+        content="Data analytics, data engineering, AI, football analytics, systems, and applied research." />
+    <meta property="og:url" content="https://padjipp237.github.io/PP-Portfolio/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="PADJIP P. | Data · Systems · Intelligence" />
+    <meta name="twitter:description"
+        content="Data analytics, data engineering, AI, football analytics, systems, and applied research." />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link href="style.css" rel="stylesheet" />
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <!-- =====================================================
          NAVIGATION
     ====================================================== -->
@@ -23,7 +36,12 @@
         <a class="logo" href="#home">
             PADJIP P.
         </a>
-        <nav aria-label="Primary navigation">
+        <button class="nav-toggle" type="button" aria-expanded="false"
+            aria-controls="primary-navigation">
+            <span>Menu</span>
+            <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav id="primary-navigation" aria-label="Primary navigation">
             <a href="#journey">
                 Journey
             </a>
@@ -44,7 +62,7 @@
             </a>
         </nav>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1">
 
         <!-- =================================================
              HERO
