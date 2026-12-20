@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health Risk Intelligence | P.P. Portfolio</title>
+    <meta name="description" content="A transparent case study of a synthetic health and lifestyle analytics project, its rule-based scoring demonstration, implementation, and limitations." />
+    <meta name="author" content="PADJIP P." />
+    <meta name="theme-color" content="#080808" />
+    <link rel="canonical" href="https://padjipp237.github.io/PP-Portfolio/health-risk-case-study.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Health Risk Intelligence | P.P. Portfolio" />
+    <meta property="og:description" content="A transparent case study of a synthetic health and lifestyle analytics project." />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="navbar">
+        <a class="logo" href="index.html#home">PADJIP P.</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+            <span>Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav id="primary-navigation" aria-label="Primary navigation">
+            <a href="index.html#journey">Journey</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#football">Football</a>
+            <a href="index.html#real-analytix">Real AnalytIX</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="case-study">
+        <section class="case-hero">
+            <div class="case-kicker">PROJECT 01 / DATA ANALYTICS / CASE STUDY</div>
+            <h1>Health Risk<br /><span>Intelligence.</span></h1>
+            <p class="case-lead">Exploring how lifestyle information can be organized into interpretable population-level views and a simple, explainable scoring demonstration.</p>
+            <div class="case-actions">
+                <a class="button primary" href="https://github.com/padjipp237/Health-Risk-Intelligence-Dashboard" target="_blank" rel="noopener noreferrer">Source repository ↗</a>
+                <a class="button secondary" href="https://padjipp237.github.io/Health-Risk-Intelligence-Dashboard/" target="_blank" rel="noopener noreferrer">Open calculator demo ↗</a>
+                <a class="case-back-link" href="index.html#projects">← Back to projects</a>
+            </div>
+            <div class="case-meta-grid">
+                <div><span>DATA</span><strong>7,500 synthetic records*</strong></div>
+                <div><span>BI LAYER</span><strong>Power BI · DAX · Power Query</strong></div>
+                <div><span>INTERACTIVE DEMO</span><strong>HTML · CSS · JavaScript</strong></div>
+                <div><span>PROJECT TYPE</span><strong>Exploratory analytics</strong></div>
+            </div>
+            <p class="case-footnote">*The repository README describes a 7,500-person synthetic dataset. The dataset file itself was not located among the inspected project files, so the record count and reported analysis cannot currently be independently reproduced from the repository.</p>
+        </section>
+
+        <section class="case-section">
+            <div class="case-section-heading"><span>01 / PROBLEM</span><h2>From lifestyle data to interpretable signals.</h2></div>
+            <p>The project explores how demographic, health, and lifestyle variables can be brought together to support exploratory analysis. Its stated scope includes smoking, exercise, diet, sleep, stress, BMI, alcohol use, and a chronic-disease indicator.</p>
+            <p>The practical question is not whether a dashboard can diagnose disease. It is whether a structured view of these variables can help a user inspect patterns, compare groups, and identify areas that may deserve further investigation.</p>
+        </section>
+
+        <section class="case-section">
+            <div class="case-section-heading"><span>02 / DATA</span><h2>A synthetic population, not clinical records.</h2></div>
+            <p>The project documentation describes 7,500 synthetic individuals with demographic fields, lifestyle habits, health measures, and a chronic-disease indicator. Synthetic data makes it possible to demonstrate a workflow without exposing personal medical records, but it does not establish that the observed patterns reflect real-world prevalence or causal relationships.</p>
+            <div class="case-callout"><strong>Reproducibility status</strong><p>The inspected repository documentation references the dataset and Power BI analysis, but a downloadable dataset and dashboard screenshots were not located during this review. The dataset schema, generation method, missing-value treatment, and Power BI calculations therefore need to be published before the analysis can be independently reproduced.</p></div>
+        </section>
+
+        <section class="case-section">
+            <div class="case-section-heading"><span>03 / METHOD</span><h2>Two related components.</h2></div>
+            <div class="case-method-grid">
+                <article><span class="case-index">A / BI ANALYSIS</span><h3>Power BI reporting</h3><p>The README describes three intended views: Executive Overview, Lifestyle Impact Analysis, and Risk Intelligence. These are documented project components; the underlying PBIX and measures were not available for direct verification in this review.</p></article>
+                <article><span class="case-index">B / WEB DEMONSTRATION</span><h3>Rule-based calculator</h3><p>The public web demo applies a small, transparent point system to user-selected lifestyle inputs. It returns a score category, a general message, and a breakdown of the points added.</p></article>
+            </div>
+            <h3 class="case-subheading">Current calculator scoring logic</h3>
+            <div class="case-table-wrap">
+                <table class="case-table">
+                    <thead><tr><th>Input condition</th><th>Points</th></tr></thead>
+                    <tbody>
+                        <tr><td>Smoking = Yes</td><td>+2</td></tr>
+                        <tr><td>Exercise = None</td><td>+2</td></tr>
+                        <tr><td>Diet = Poor</td><td>+2</td></tr>
+                        <tr><td>Sleep below 6 hours</td><td>+1</td></tr>
+                        <tr><td>Stress above 7</td><td>+2</td></tr>
+                        <tr><td>Alcohol = Moderate / High</td><td>+1 / +2</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="case-muted">The current JavaScript classifies scores of 0–2 as Low, 3–5 as Moderate, and 6 or more as High. The maximum possible score from the implemented rules is 11.</p>
+        </section>
+
+        <section class="case-section">
+            <div class="case-section-heading"><span>04 / IMPLEMENTATION</span><h2>What is actually implemented.</h2></div>
+            <ul class="case-bullet-list">
+                <li>HTML form controls for smoking, exercise, diet, alcohol, sleep, and stress.</li>
+                <li>JavaScript validation that checks whether sleep and stress values are numeric.</li>
+                <li>A deterministic point calculation with three output bands.</li>
+                <li>A visible explanation list showing which conditions contributed points.</li>
+                <li>Project documentation describing a Power BI workflow using DAX and Power Query.</li>
+            </ul>
+            <p>The browser calculator is a lightweight demonstration of rule-based logic. It is not evidence of a trained machine-learning model or an integrated clinical decision-support system.</p>
+        </section>
+
+        <section class="case-section">
+            <div class="case-section-heading"><span>05 / FINDINGS</span><h2>Interpretation requires evidence.</h2></div>
+            <p>The project's insights document reports relationships involving smoking, inactivity, diet, BMI, sleep, stress, and chronic disease. However, it does not currently publish the underlying counts, rates, effect sizes, statistical tests, or chart exports needed to verify those statements.</p>
+            <div class="case-callout"><strong>Evidence boundary</strong><p>Those statements should be treated as hypotheses or preliminary observations until supported by reproducible summaries. The point score is manually defined and should not be described as a validated measure of an individual's medical risk.</p></div>
+        </section>
+
+        <section class="case-section">
+            <div class="case-section-heading"><span>06 / LIMITATIONS</span><h2>What this project does not establish.</h2></div>
+            <ul class="case-bullet-list">
+                <li>The scoring weights and category thresholds are heuristic; no clinical validation is documented.</li>
+                <li>The calculator does not currently collect BMI, age, gender, or chronic-disease history, although some are mentioned in the project documentation.</li>
+                <li>The JavaScript scoring rules do not include BMI, despite the README describing BMI as a scoring factor.</li>
+                <li>The score does not estimate a probability of disease and must not be used for diagnosis, treatment, or medical decisions.</li>
+                <li>The synthetic dataset and Power BI model need to be published with a clear schema and reproducible calculations.</li>
+                <li>The current web demo's recommendations are generic prompts, not personalized medical advice.</li>
+            </ul>
+        </section>
+
+        <section class="case-section">
+            <div class="case-section-heading"><span>07 / NEXT ITERATION</span><h2>Make the analysis reproducible.</h2></div>
+            <ol class="case-bullet-list">
+                <li>Publish the synthetic dataset, data dictionary, and generation notes.</li>
+                <li>Provide the PBIX file or documented model measures, plus screenshots of each report page.</li>
+                <li>Reconcile the documented scoring factors with the implemented calculator, or clearly separate the two models.</li>
+                <li>Replace unsupported insight statements with measurable summaries and charts.</li>
+                <li>Add automated tests for input boundaries, score calculations, and category thresholds.</li>
+                <li>Keep the product language explicit: exploratory, synthetic, and non-clinical.</li>
+            </ol>
+        </section>
+
+        <section class="case-outro">
+            <span>PROJECT 01 / HEALTH RISK INTELLIGENCE</span>
+            <h2>Transparent analysis is stronger than inflated claims.</h2>
+            <p>The next milestone is a reproducible analytical package: data, definitions, measures, evidence, and limitations in one place.</p>
+            <div class="case-actions">
+                <a class="button primary" href="https://github.com/padjipp237/Health-Risk-Intelligence-Dashboard" target="_blank" rel="noopener noreferrer">Explore source repository ↗</a>
+                <a class="button secondary" href="index.html#projects">Return to portfolio</a>
+            </div>
+        </section>
+    </main>
+    <footer class="case-footer"><span>P.P. — DATA · SYSTEMS · INTELLIGENCE</span><a href="index.html#home">Back to top ↑</a></footer>
+    <script src="script.js"></script>
+</body>
+</html>
