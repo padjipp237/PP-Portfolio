@@ -6,7 +6,7 @@ The portfolio is built around one idea:
 
 > Turn data into measurable insight, intelligent models, and practical solutions.
 
-Live site: [PP-Portfolio](https://github.com/padjipp237/PP-Portfolio)  
+Live site: [PP-Portfolio](https://padjipp237.github.io/PP-Portfolio/ )  
 GitHub profile: [@padjipp237](https://github.com/padjipp237)
 
 ---
