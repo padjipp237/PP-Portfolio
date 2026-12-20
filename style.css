@@ -3788,3 +3788,330 @@ button:focus-visible {
 .research-status strong {
     letter-spacing: 0.10em;
 }
+
+
+/* =========================================================
+   PROJECT CASE STUDIES
+   ========================================================= */
+
+.case-study {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 48px, var(--max-width));
+    margin: 0 auto;
+    padding: 150px 0 80px;
+}
+
+.case-hero {
+    padding: 52px 0 58px;
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.case-kicker,
+.case-section-heading > span,
+.case-index,
+.case-meta-grid span,
+.case-outro > span,
+.case-footer span {
+    color: var(--text-muted);
+    font: 0.68rem/1.5 "Courier New", monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.case-hero h1 {
+    margin: 28px 0 20px;
+    font-size: clamp(3.2rem, 9vw, 7.2rem);
+    line-height: 0.98;
+    letter-spacing: -0.075em;
+    font-weight: 600;
+}
+
+.case-hero h1 span {
+    color: var(--text-soft);
+}
+
+.case-lead {
+    max-width: 720px;
+    color: var(--text-soft);
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    line-height: 1.75;
+}
+
+.case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.case-back-link {
+    color: var(--text-soft);
+    font-size: 0.82rem;
+    text-decoration: none;
+    padding: 10px 4px;
+}
+
+.case-back-link:hover,
+.case-footer a:hover {
+    color: var(--text);
+}
+
+.case-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 58px;
+    border: 1px solid var(--line);
+    background: var(--line);
+}
+
+.case-meta-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 104px;
+    padding: 20px;
+    background: var(--bg);
+}
+
+.case-meta-grid strong {
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.case-footnote,
+.case-muted {
+    margin-top: 16px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.7;
+}
+
+.case-section {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.72fr) minmax(0, 1.5fr);
+    column-gap: 70px;
+    row-gap: 22px;
+    padding: 64px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.case-section-heading h2 {
+    max-width: 340px;
+    margin-top: 14px;
+    font-size: clamp(1.65rem, 3vw, 2.45rem);
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+    font-weight: 500;
+}
+
+.case-section > p,
+.case-section > ul,
+.case-section > ol,
+.case-section > h3,
+.case-section > .case-method-grid,
+.case-section > .case-table-wrap,
+.case-section > .case-callout {
+    grid-column: 2;
+}
+
+.case-section > p {
+    color: var(--text-soft);
+    line-height: 1.85;
+}
+
+.case-method-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.case-method-grid article {
+    padding: 22px;
+    border: 1px solid var(--line);
+    background: var(--glass-bg);
+}
+
+.case-method-grid h3 {
+    margin: 15px 0 10px;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.case-method-grid p {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    line-height: 1.75;
+}
+
+.case-subheading {
+    margin-top: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.case-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+}
+
+.case-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.88rem;
+}
+
+.case-table th,
+.case-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.case-table th {
+    color: var(--text-muted);
+    font: 0.68rem "Courier New", monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.case-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.case-table td:last-child {
+    color: var(--text);
+    font-family: "Courier New", monospace;
+}
+
+.case-callout {
+    padding: 22px 24px;
+    border-left: 2px solid rgba(255, 255, 255, 0.42);
+    background: var(--glass-bg);
+}
+
+.case-callout strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+}
+
+.case-callout p {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.case-bullet-list {
+    padding-left: 20px;
+    color: var(--text-soft);
+    line-height: 1.9;
+}
+
+.case-bullet-list li {
+    padding-left: 7px;
+    margin-bottom: 9px;
+}
+
+.case-outro {
+    padding: 70px 0 25px;
+}
+
+.case-outro h2 {
+    max-width: 700px;
+    margin-top: 18px;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+    font-weight: 500;
+}
+
+.case-outro p {
+    max-width: 650px;
+    margin-top: 18px;
+    color: var(--text-soft);
+    line-height: 1.8;
+}
+
+.case-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    width: min(100% - 48px, var(--max-width));
+    margin: 0 auto;
+    padding: 24px 0 38px;
+    border-top: 1px solid var(--line);
+}
+
+.case-footer a {
+    color: var(--text-soft);
+    font-size: 0.78rem;
+    text-decoration: none;
+}
+
+@media (max-width: 800px) {
+    .case-study {
+        padding-top: 120px;
+    }
+
+    .case-meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .case-section {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 48px 0;
+    }
+
+    .case-section-heading h2 {
+        max-width: 600px;
+    }
+
+    .case-section > p,
+    .case-section > ul,
+    .case-section > ol,
+    .case-section > h3,
+    .case-section > .case-method-grid,
+    .case-section > .case-table-wrap,
+    .case-section > .case-callout {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 520px) {
+    .case-study,
+    .case-footer {
+        width: min(100% - 32px, var(--max-width));
+    }
+
+    .case-hero {
+        padding-top: 30px;
+    }
+
+    .case-meta-grid,
+    .case-method-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .case-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .case-actions .button {
+        width: 100%;
+    }
+
+    .case-back-link {
+        text-align: center;
+    }
+
+    .case-footer {
+        flex-direction: column;
+    }
+}
