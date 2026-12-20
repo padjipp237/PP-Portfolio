@@ -5,6 +5,8 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    document.documentElement.classList.add("js-enabled");
+
     /* -----------------------------------------------------
        Elements
        ----------------------------------------------------- */
@@ -12,6 +14,44 @@ document.addEventListener("DOMContentLoaded", () => {
     const navbar = document.querySelector(".navbar");
     const navigationLinks = document.querySelectorAll(".navbar nav a");
     const sections = document.querySelectorAll("section[id]");
+    const navToggle = document.querySelector(".nav-toggle");
+    const prefersReducedMotion = window.matchMedia
+        ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        : false;
+
+    const closeMobileNavigation = () => {
+        if (!navbar || !navToggle) {
+            return;
+        }
+
+        navbar.classList.remove("nav-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.querySelector("span").textContent = "Menu";
+    };
+
+    if (navbar && navToggle) {
+        navToggle.addEventListener("click", () => {
+            const isOpen = navbar.classList.toggle("nav-open");
+            navToggle.setAttribute("aria-expanded", String(isOpen));
+            navToggle.querySelector("span").textContent = isOpen ? "Close" : "Menu";
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeMobileNavigation();
+                navToggle.focus();
+            }
+        });
+
+        document.addEventListener("click", (event) => {
+            if (
+                navbar.classList.contains("nav-open") &&
+                !navbar.contains(event.target)
+            ) {
+                closeMobileNavigation();
+            }
+        });
+    }
 
 
     /* -----------------------------------------------------
@@ -126,9 +166,11 @@ document.addEventListener("DOMContentLoaded", () => {
             event.preventDefault();
 
             target.scrollIntoView({
-                behavior: "smooth",
+                behavior: prefersReducedMotion ? "auto" : "smooth",
                 block: "start"
             });
+
+            closeMobileNavigation();
 
             /*
                Update the URL without jumping.
