@@ -69,6 +69,141 @@ body {
 }
 
 
+
+/* ---------------------------------------------------------
+   Accessibility: skip navigation
+   --------------------------------------------------------- */
+
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 2000;
+    padding: 10px 14px;
+    transform: translateY(-160%);
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: #f2f2f2;
+    color: #080808;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+main:focus {
+    outline: none;
+}
+
+section[id] {
+    scroll-margin-top: 96px;
+}
+
+/* ---------------------------------------------------------
+   Accessible mobile navigation
+   --------------------------------------------------------- */
+
+.nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--text);
+    font: 600 0.68rem monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.nav-toggle-icon {
+    position: relative;
+    width: 15px;
+    height: 10px;
+    border-top: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+}
+
+@media (max-width: 800px) {
+    .js-enabled .navbar {
+        position: fixed;
+    }
+
+    .js-enabled .navbar .nav-toggle {
+        display: inline-flex;
+        flex-shrink: 0;
+    }
+
+    .js-enabled .navbar nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        max-width: none;
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
+        overflow-x: visible;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 22px 18px;
+        border-bottom: 1px solid var(--line-strong);
+        background: rgba(8, 8, 8, 0.98);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+    }
+
+    .js-enabled .navbar.nav-open nav {
+        display: flex;
+    }
+
+    .js-enabled .navbar nav a {
+        flex-shrink: 0;
+        padding: 13px 2px;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.68rem;
+    }
+
+    .js-enabled .navbar nav a:last-child {
+        border-bottom: 0;
+    }
+
+    .js-enabled .navbar nav a::after {
+        display: none;
+    }
+
+    .js-enabled .navbar.nav-open .nav-toggle-icon {
+        border-top: 0;
+        border-bottom: 0;
+    }
+
+    .js-enabled .navbar.nav-open .nav-toggle-icon::before,
+    .js-enabled .navbar.nav-open .nav-toggle-icon::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 4px;
+        width: 15px;
+        height: 1px;
+        background: currentColor;
+    }
+
+    .js-enabled .navbar.nav-open .nav-toggle-icon::before {
+        transform: rotate(45deg);
+    }
+
+    .js-enabled .navbar.nav-open .nav-toggle-icon::after {
+        transform: rotate(-45deg);
+    }
+}
+
 /* =========================================================
    02 — BACKGROUND
    ========================================================= */
